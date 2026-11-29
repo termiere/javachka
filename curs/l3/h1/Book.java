@@ -30,6 +30,10 @@ public class Book {
     }
 
     public void toRead(int wordsOnPage, int wordsPerMinute) {
+        if (wordsOnPage < 0 || wordsPerMinute < 0) {
+            throw new IllegalArgumentException("wordsOnPage > 0! wordsPerMinute > 0!");
+        }
+
         int res = (wordsOnPage * this.pageCount) / wordsPerMinute;
         int hours = res / 60;
         int minutes = res % 60;
